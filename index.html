@@ -465,14 +465,16 @@ Programmes After Class 12</strong></p>
 /* Exam guide files. Add a line here when a new guide is ready. */
 const GUIDES={NPAT:'guides/NPAT_2027_Exam_Guide.pdf',SET:'guides/SET_2027_Exam_Guide.pdf'};
 const API='https://www.imsindia.com/ajax-page/';
-const PREVIEW=location.protocol==='file:';   /* opened from a computer: nothing is sent */
+const PREVIEW=true;   /* DEMO: nothing is sent to any server. Set to false before going live on imsindia.com */
 const $=id=>document.getElementById(id),dlg=$('lead'),done=$('done'),wrap=$('formwrap');
 let key='',registered=false;
 function result(){
   const file=GUIDES[key];wrap.hidden=true;done.hidden=false;
   $('title').textContent=file?'Your exam guide is ready':'Thank you';
-  done.innerHTML='<p>Thank you for registering with IMS.</p>'+(file?'<a class="btn" download href="'+file+'">Download '+key+' exam guide</a>':'<p>Our representative will get back to you shortly.</p>')+(PREVIEW?'<p><small>Preview mode: your details were not sent.</small></p>':'');
+  done.innerHTML='<p>Thank you for registering with IMS.</p>'+(file?'<a class="btn" download href="'+file+'">Download '+key+' exam guide</a>':'<p>Our representative will get back to you shortly.</p>')+(PREVIEW?'<p><small>Demo: your details were not sent or saved.</small></p>':'');
 }
+/* start the download straight after the form is submitted */
+new MutationObserver(()=>{const a=done.querySelector('a[download]');if(a)a.click();}).observe(done,{childList:true});
 function makeForm(host,inPopup){
   host.append($('tpl').content.cloneNode(true));
   const f=host.querySelector('form'),err=f.querySelector('.err'),go=f.querySelector('button');
